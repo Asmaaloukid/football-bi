@@ -1,0 +1,28 @@
+version: 2
+models:
+- name: audit_duplicate_goals_by_team
+  description: 'Contrôle de qualité : duplicate goals by team'
+- name: audit_duplicate_goals_vs_scores
+  description: 'Contrôle de qualité : duplicate goals vs scores'
+- name: audit_exact_duplicates
+  description: 'Contrôle de qualité : exact duplicates'
+- name: audit_fact_goal
+  description: 'Contrôle de qualité : fact goal'
+- name: audit_fact_match
+  description: 'Contrôle de qualité : fact match'
+- name: audit_fact_shootout
+  description: 'Contrôle de qualité : fact shootout'
+- name: audit_goal_duplicate_details
+  description: 'Contrôle de qualité : goal duplicate details'
+- name: audit_goal_match_links
+  description: 'Contrôle de qualité : goal match links'
+- name: audit_match_key_details
+  description: 'Contrôle de qualité : match key details'
+- name: audit_match_keys
+  description: 'Contrôle de qualité : match keys'
+- name: audit_missing_markers
+  description: 'Contrôle de qualité : missing markers'
+- name: audit_shootout_match_links
+  description: 'Contrôle de qualité : shootout match links'
+- name: inspect_key_anomalies
+  description: 'Contrôle de qualité : key anomalies'

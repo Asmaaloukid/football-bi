@@ -1,0 +1,66 @@
+version: 2
+models:
+- name: stg_former_names
+  description: Anciens noms nettoyés
+  columns:
+  - name: current_name
+    description: Nom actuel
+  - name: former_name
+    description: Ancien nom
+  - name: start_date
+    description: Début d’utilisation de l’ancien nom
+  - name: end_date
+    description: Fin d’utilisation de l’ancien nom
+- name: stg_goalscorers
+  description: Buts nettoyés et typés
+  columns:
+  - name: match_date
+    description: Date du match
+  - name: home_team
+    description: Équipe à domicile
+  - name: away_team
+    description: Équipe à l’extérieur
+  - name: goal_team
+    description: Équipe qui bénéficie du but
+  - name: scorer
+    description: Nom du buteur
+  - name: minute
+    description: Minute du but (vide si inconnue)
+  - name: own_goal
+    description: Vrai si c’est un but contre son camp
+  - name: penalty
+    description: Vrai si le but est marqué sur penalty
+- name: stg_results
+  description: Résultats nettoyés et typés
+  columns:
+  - name: match_date
+    description: Date du match
+  - name: home_team
+    description: Équipe à domicile
+  - name: away_team
+    description: Équipe à l’extérieur
+  - name: home_score
+    description: Buts de l’équipe à domicile
+  - name: away_score
+    description: Buts de l’équipe à l’extérieur
+  - name: tournament
+    description: Nom du tournoi
+  - name: city
+    description: Ville du match
+  - name: host_country
+    description: Pays où le match est joué
+  - name: neutral
+    description: Vrai si le match est joué sur terrain neutre
+- name: stg_shootouts
+  description: Tirs au but nettoyés
+  columns:
+  - name: match_date
+    description: Date du match
+  - name: home_team
+    description: Équipe à domicile
+  - name: away_team
+    description: Équipe à l’extérieur
+  - name: winner
+    description: Équipe qui a gagné la séance
+  - name: first_shooter
+    description: Équipe qui a tiré en premier (souvent vide)

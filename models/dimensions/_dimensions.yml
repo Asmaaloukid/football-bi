@@ -1,0 +1,67 @@
+version: 2
+models:
+- name: dim_date
+  columns:
+  - name: date_id
+    data_tests:
+    - unique
+    - not_null
+    description: Clé de la date (format AAAAMMJJ)
+  - name: full_date
+    description: Date complète
+  - name: year
+    description: Année
+  - name: month
+    description: Mois (numéro)
+  - name: day
+    description: Jour du mois
+  - name: month_name
+    description: Nom du mois
+  - name: day_name
+    description: Nom du jour
+  - name: quarter
+    description: Trimestre
+  - name: decade
+    description: 'Décennie (ex : 1990)'
+  description: Dimension date (une ligne par jour)
+- name: dim_location
+  columns:
+  - name: location_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique du lieu
+  - name: city
+    description: Ville du match
+  - name: host_country
+    description: Pays où le match est joué
+  description: Dimension lieu (une ligne par ville et pays)
+- name: dim_team
+  columns:
+  - name: team_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique de l’équipe
+  - name: team_name
+    description: Nom de l’équipe
+  description: Dimension équipe (une ligne par équipe)
+- name: dim_tournament
+  columns:
+  - name: tournament_type
+    description: Amical ou Compétition
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Amical
+          - Compétition
+  - name: tournament_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique du tournoi
+  - name: tournament_name
+    description: Nom du tournoi
+  description: Dimension tournoi (une ligne par tournoi)

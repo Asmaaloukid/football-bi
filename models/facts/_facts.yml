@@ -1,0 +1,142 @@
+version: 2
+models:
+- name: fact_goal
+  columns:
+  - name: goal_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique du but
+  - name: date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+    description: Clé de la date (format AAAAMMJJ)
+  - name: match_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fact_match')
+          field: match_id
+    description: Numéro unique du match
+  - name: goal_team_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_team')
+          field: team_id
+    description: Clé de l’équipe qui bénéficie du but
+  - name: scorer
+    description: Nom du buteur
+  - name: minute
+    description: Minute du but (vide si inconnue)
+  - name: own_goal
+    description: Vrai si c’est un but contre son camp
+  - name: penalty
+    description: Vrai si le but est marqué sur penalty
+  description: 'Table de faits : une ligne par but enregistré'
+- name: fact_match
+  columns:
+  - name: match_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique du match
+  - name: date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+    description: Clé de la date (format AAAAMMJJ)
+  - name: home_team_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_team')
+          field: team_id
+    description: Clé de l’équipe à domicile
+  - name: away_team_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_team')
+          field: team_id
+    description: Clé de l’équipe à l’extérieur
+  - name: tournament_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_tournament')
+          field: tournament_id
+    description: Numéro unique du tournoi
+  - name: location_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_location')
+          field: location_id
+    description: Numéro unique du lieu
+  - name: home_score
+    description: Buts de l’équipe à domicile
+  - name: away_score
+    description: Buts de l’équipe à l’extérieur
+  - name: total_goals
+    description: Total des buts du match
+  - name: goal_difference
+    description: Écart de buts entre les deux équipes
+  - name: match_result
+    description: 'Résultat : Home win, Away win ou Draw'
+  - name: neutral
+    description: Vrai si le match est joué sur terrain neutre
+  description: 'Table de faits : une ligne par match'
+- name: fact_shootout
+  columns:
+  - name: shootout_id
+    data_tests:
+    - unique
+    - not_null
+    description: Numéro unique de la séance
+  - name: date_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_id
+    description: Clé de la date (format AAAAMMJJ)
+  - name: winner_team_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_team')
+          field: team_id
+    description: Clé de l’équipe gagnante
+  - name: first_shooter_team_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_team')
+          field: team_id
+    description: Clé de l’équipe qui a tiré en premier (souvent vide)
+  - name: match_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('fact_match')
+          field: match_id
+    description: Numéro unique du match
+  - name: has_match
+    description: Vrai si la séance est reliée à un match
+  description: 'Table de faits : une ligne par séance de tirs au but'

@@ -1,0 +1,72 @@
+version: 2
+sources:
+- name: raw
+  description: CSV bruts Kaggle (International football results, Mart Jürisoo)
+  config:
+    meta:
+      external_location: read_csv('raw_data/{name}.csv', header=true, all_varchar=true)
+  tables:
+  - name: results
+    description: Matchs internationaux
+    columns:
+    - name: date
+      description: Date du match
+    - name: home_team
+      description: Équipe à domicile
+    - name: away_team
+      description: Équipe à l’extérieur
+    - name: home_score
+      description: Buts de l’équipe à domicile
+    - name: away_score
+      description: Buts de l’équipe à l’extérieur
+    - name: tournament
+      description: Nom du tournoi
+    - name: city
+      description: Ville du match
+    - name: country
+      description: Pays où le match est joué
+    - name: neutral
+      description: Vrai si le match est joué sur terrain neutre
+  - name: goalscorers
+    description: Buts et buteurs
+    columns:
+    - name: date
+      description: Date du match
+    - name: home_team
+      description: Équipe à domicile
+    - name: away_team
+      description: Équipe à l’extérieur
+    - name: team
+      description: Équipe qui bénéficie du but
+    - name: scorer
+      description: Nom du buteur
+    - name: minute
+      description: Minute du but (vide si inconnue)
+    - name: own_goal
+      description: Vrai si c’est un but contre son camp
+    - name: penalty
+      description: Vrai si le but est marqué sur penalty
+  - name: shootouts
+    description: Séances de tirs au but
+    columns:
+    - name: date
+      description: Date du match
+    - name: home_team
+      description: Équipe à domicile
+    - name: away_team
+      description: Équipe à l’extérieur
+    - name: winner
+      description: Équipe qui a gagné la séance
+    - name: first_shooter
+      description: Équipe qui a tiré en premier (souvent vide)
+  - name: former_names
+    description: Anciens noms des sélections
+    columns:
+    - name: current
+      description: Nom actuel
+    - name: former
+      description: Ancien nom
+    - name: start_date
+      description: Début d’utilisation de l’ancien nom
+    - name: end_date
+      description: Fin d’utilisation de l’ancien nom
